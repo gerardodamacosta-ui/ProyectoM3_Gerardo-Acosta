@@ -5,6 +5,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* overflow hidden en html/body previene scroll lateral en 320px */
 html {
   height: 100%;
