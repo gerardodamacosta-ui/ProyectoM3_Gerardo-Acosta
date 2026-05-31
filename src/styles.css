@@ -59,6 +59,11 @@ body {
   padding: 0.3rem 0.6rem;
   border-radius: 0.4rem;
   transition: color 0.15s, background 0.15s;
+  /* target táctil mínimo recomendado */
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
 }
 
 .header__link:hover,
@@ -108,6 +113,7 @@ body {
   cursor: pointer;
   text-decoration: none;
   transition: background 0.15s;
+  touch-action: manipulation;
 }
 
 .home__cta:hover {
@@ -123,6 +129,17 @@ body {
   flex-direction: column;
   gap: 0.5rem;
   overscroll-behavior: contain;
+}
+
+.messages::-webkit-scrollbar {
+  width: 4px;
+}
+.messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.messages::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 2px;
 }
 
 .message {
@@ -198,6 +215,8 @@ body {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 0.75rem;
+  /* iPhone con home indicator: env() devuelve 0 en dispositivos sin muesca */
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
   background: #161b22;
   border-top: 1px solid #30363d;
 }
@@ -210,7 +229,8 @@ body {
   border: 1px solid #30363d;
   border-radius: 1.5rem;
   color: #e6edf3;
-  font-size: 0.9rem;
+  /* 1rem = 16px: iOS hace zoom automático en inputs con font-size < 16px */
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.15s;
 }
@@ -235,6 +255,7 @@ body {
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s;
+  touch-action: manipulation;
 }
 
 .composer__send:hover {
@@ -266,13 +287,6 @@ body {
 
 /* === TABLET (768px+) === */
 @media (min-width: 768px) {
-  .app {
-    max-width: 720px;
-    margin: 0 auto;
-    border-left: 1px solid #30363d;
-    border-right: 1px solid #30363d;
-  }
-
   .message {
     max-width: 65%;
     font-size: 0.95rem;
@@ -299,10 +313,6 @@ body {
 
 /* === DESKTOP (1024px+) === */
 @media (min-width: 1024px) {
-  .app {
-    max-width: 800px;
-  }
-
   .message {
     max-width: 55%;
   }
@@ -316,12 +326,7 @@ body {
     max-width: 44ch;
   }
 
-  .composer__input {
-    font-size: 1rem;
-  }
-
   .composer__send {
-    font-size: 1rem;
     padding: 0.6rem 1.25rem;
   }
 }
