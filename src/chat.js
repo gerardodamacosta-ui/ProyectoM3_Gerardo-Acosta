@@ -1,3 +1,5 @@
+import { fetchZoroReply } from './utils.js';
+
 const chatHistory = [];   // persiste durante toda la sesión
 let listenerAttached = false;
 
@@ -36,7 +38,7 @@ async function onSubmit(e) {
   const typing = showTyping();
 
   try {
-    const reply = await callApi(chatHistory);
+    const reply = await fetchZoroReply(chatHistory);
     typing.remove();
     addMessage('zoro', reply);
   } catch (err) {
@@ -81,17 +83,4 @@ function showError(text) {
 function scrollToBottom() {
   const el = $msgs();
   el.scrollTop = el.scrollHeight;
-}
-
-async function callApi(messages) {
-  const res = await fetch('/api/functions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages }),
-  });
-  if (!res.ok) {
-    throw new Error(`Error ${res.status}: ${res.statusText}`);
-  }
-  const data = await res.json();
-  return data.reply;
 }
