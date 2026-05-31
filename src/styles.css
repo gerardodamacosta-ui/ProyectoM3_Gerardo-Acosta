@@ -67,18 +67,6 @@ body {
   background: #21262d;
 }
 
-/* === VISTAS (SPA routing) === */
-.view {
-  display: none;
-  flex: 1;
-  overflow-y: auto;
-  flex-direction: column;
-}
-
-.view.active {
-  display: flex;
-}
-
 /* === VIEW: HOME === */
 .view--home {
   align-items: center;
@@ -124,12 +112,6 @@ body {
 
 .home__cta:hover {
   background: #2ea043;
-}
-
-/* === VIEW: CHAT === */
-/* overflow hidden para que solo .messages scrollee */
-.view--chat {
-  overflow: hidden;
 }
 
 /* === MESSAGES === */
