@@ -24,24 +24,28 @@ ESTILO DE RESPUESTA:
   disciplina y fortaleza.`;
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   const { messages } = req.body ?? {};
 
   if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: 'messages debe ser un array no vacío' });
+    return res
+      .status(400)
+      .json({ error: "messages debe ser un array no vacío" });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'API key no configurada en el servidor' });
+    return res
+      .status(500)
+      .json({ error: "API key no configurada en el servidor" });
   }
 
   // El historial llega con role "zoro"; Gemini espera "model"
   const contents = messages.map(({ role, text }) => ({
-    role: role === 'zoro' ? 'model' : 'user',
+    role: role === "zoro" ? "model" : "user",
     parts: [{ text }],
   }));
 
@@ -49,22 +53,22 @@ export default async function handler(req, res) {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
     contents,
     generationConfig: {
-      maxOutputTokens: 400,
+      maxOutputTokens: 800,
       temperature: 0.85,
     },
   };
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
   let geminiRes;
   try {
     geminiRes = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
   } catch {
-    return res.status(502).json({ error: 'No se pudo conectar con Gemini' });
+    return res.status(502).json({ error: "No se pudo conectar con Gemini" });
   }
 
   if (!geminiRes.ok) {
@@ -78,7 +82,7 @@ export default async function handler(req, res) {
   const reply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
 
   if (!reply) {
-    return res.status(500).json({ error: 'Respuesta vacía de Gemini' });
+    return res.status(500).json({ error: "Respuesta vacía de Gemini" });
   }
 
   return res.status(200).json({ reply });
