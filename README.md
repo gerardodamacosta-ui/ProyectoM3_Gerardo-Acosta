@@ -2,7 +2,7 @@
 
 SPA de chat responsive que permite conversar con **Roronoa Zoro** de One Piece, impulsada por Google Gemini AI a través de una Vercel Serverless Function como proxy seguro.
 
-🔗 **Demo en vivo:** _[agregar URL después del deploy]_
+🔗 **Demo en vivo:** https://pi-m3-gerardo-acosta.vercel.app/
 
 ---
 
@@ -11,12 +11,22 @@ SPA de chat responsive que permite conversar con **Roronoa Zoro** de One Piece, 
 Roronoa Zoro es el espadachín de la tripulación Sombrero de Paja en el manga/anime **One Piece** de Eiichiro Oda. Su meta es convertirse en el mejor espadachín del mundo, promesa que le hizo a su rival de infancia Kuina antes de que ella muriera.
 
 **Rasgos de personalidad:**
+
 - Directo, serio y conciso — odia hablar de más
 - Usa el estilo Santōryū (tres espadas): Wado Ichimonji, Sandai Kitetsu y Enma
 - Leal a Luffy y a la tripulación, aunque rara vez lo expresa
 - Duerme en cualquier lugar; bebe sake con frecuencia
 - Su sentido de la orientación es desastroso (nunca lo admite)
 - Su maestro y objetivo a superar es Dracule Mihawk, el mejor espadachín del mundo
+
+---
+
+## Manual de uso
+
+- En este chat hablás con **Roronoa Zoro**, personaje de **One Piece**.
+- Escribí tu mensaje en el campo de texto del composer.
+- Presioná **Enter** o hacé click en **Enviar** para mandar el mensaje.
+- El botón **↺ Limpiar** borra todos los mensajes visibles y reinicia el historial de la conversación actual.
 
 ---
 
@@ -48,7 +58,11 @@ npm install
 Copiá el archivo de ejemplo y completá tu API key:
 
 ```bash
+# Linux / macOS
 cp .env.example .env
+
+# Windows PowerShell
+Copy-Item .env.example .env
 ```
 
 Editá `.env`:
@@ -83,16 +97,18 @@ npm run test:watch
 
 Los tests están en `tests/`:
 
-| Archivo | Qué testa |
-|---|---|
-| `utils.test.js` | `sanitizeInput`, `formatMessage`, `isValidMessage` |
-| `app.test.js` | `fetchZoroReply` con fetch mockeado (200, 500, payload, sin red) |
+| Archivo         | Qué testa                                                        |
+| --------------- | ---------------------------------------------------------------- |
+| `utils.test.js` | `sanitizeInput`, `formatMessage`, `isValidMessage`               |
+| `app.test.js`   | `fetchZoroReply` con fetch mockeado (200, 500, payload, sin red) |
 
 **Resultado esperado:** 2 archivos, 16 tests, todos en verde.
 
 ---
 
 ## Estructura del proyecto
+
+_Árbol resumido de archivos principales:_
 
 ```
 ProyectoM3_Gerardo-Acosta/
@@ -109,6 +125,7 @@ ProyectoM3_Gerardo-Acosta/
 │   └── app.test.js
 ├── .env.example
 ├── .gitignore
+├── package-lock.json
 ├── vercel.json           ← outputDirectory + rewrite para SPA
 └── package.json
 ```
@@ -145,13 +162,13 @@ vercel --prod
 
 ## Capturas de pantalla
 
-_Agregar capturas después del deploy._
+![Vista /home — Bienvenida con descripción de Zoro y botón para iniciar el chat](assets/ZoroChat1.png)
 
-| Vista | Descripción |
-|---|---|
-| `/home` | Bienvenida con descripción de Zoro y botón para iniciar el chat |
-| `/chat` | Interfaz de chat con mensajes del usuario y respuestas de Zoro |
-| `/about` | Información sobre el proyecto y el personaje |
+![Vista /about — Información sobre el proyecto y el personaje](assets/ZoroChat2.png)
+
+![Vista /chat — Conversación con mensajes del usuario y respuestas de Zoro](assets/ZoroChat3.png)
+
+![Vista /chat — Mensaje de error cuando la API no está disponible](assets/ZoroChat4.png)
 
 ---
 
@@ -161,35 +178,40 @@ Este proyecto fue desarrollado con asistencia de **Claude Code (Anthropic)** com
 
 ### Qué se generó con AI
 
-| Componente | Herramienta | Descripción |
-|---|---|---|
-| CSS mobile-first | Claude Code | Layout con `100dvh`, breakpoints, burbujas de mensajes, typing indicator |
-| Routing SPA | Claude Code | History API, delegación de eventos, render por ruta |
-| `chat.js` | Claude Code | Estado del historial, typing indicator, manejo de errores |
-| `api/functions.js` | Claude Code | Proxy a Gemini, validaciones, mapeo de roles |
-| System prompt de Zoro | Claude Code | Definición de personalidad, reglas de respuesta |
-| Tests con Vitest | Claude Code | Mocks de fetch, tests de funciones puras |
+| Componente            | Herramienta | Descripción                                                              |
+| --------------------- | ----------- | ------------------------------------------------------------------------ |
+| CSS mobile-first      | Claude Code | Layout con `100dvh`, breakpoints, burbujas de mensajes, typing indicator |
+| Routing SPA           | Claude Code | History API, delegación de eventos, render por ruta                      |
+| `chat.js`             | Claude Code | Estado del historial, typing indicator, manejo de errores                |
+| `api/functions.js`    | Claude Code | Proxy a Gemini, validaciones, mapeo de roles                             |
+| System prompt de Zoro | Claude Code | Definición de personalidad, reglas de respuesta                          |
+| Tests con Vitest      | Claude Code | Mocks de fetch, tests de funciones puras                                 |
 
 ### Prompts clave utilizados
 
-Los prompts de referencia están documentados en el `CLAUDE.md` del proyecto. Los principales fueron:
+Los prompts de referencia utilizados durante el desarrollo fueron los siguientes:
 
 - **Validación de fetch:** contexto sobre estados loading/success/error en la SPA; objetivo de que el loading se apague siempre aunque haya error.
 - **CSS mobile-first:** objetivo específico de 320px con teclado virtual abierto: sin scroll lateral, `.composer` siempre visible, solo `.messages` scrollea.
 
 ### Revisión y decisiones propias
 
-- Elección del personaje (Roronoa Zoro) y diseño del system prompt con sus rasgos de personalidad.
+- Elección del personaje (Roronoa Zoro) y diseño del system prompt con sus rasgos de personalidad, limitando las respuestas a 2 oraciones para mantener el estilo conciso del personaje.
 - Arquitectura de módulos: separación entre `app.js` (routing), `chat.js` (UI del chat) y `utils.js` (funciones testables).
+- Decisión de usar Gemini 2.5 Flash como modelo de IA por ser gratuito, rápido y suficiente para un chatbot de personaje.
+- Manejo de errores personalizado: el 429 se captura en `functions.js` para devolver un mensaje propio en lugar del texto genérico del status HTTP ("Te quedaste sin Sake, digo tokens."), y el 503 muestra mensajes aleatorios al estilo de Zoro desde el frontend.
+- Historial de conversación por sesión: `chatHistory` persiste mientras el usuario no limpia el chat, dando contexto continuo a Zoro en cada mensaje.
+- Botón de limpiar chat que resetea tanto la UI como el `chatHistory`, permitiendo empezar una conversación nueva sin recargar la página.
 - Decisión de usar `100dvh` en lugar de `100vh` para el comportamiento correcto con teclado virtual en mobile.
 - Configuración de `vercel.json` con rewrite para que la History API funcione en producción.
+- Deploy serverless en Vercel en lugar de un backend tradicional, aprovechando la integración nativa con funciones en `api/`.
 
 ---
 
 ## Tecnologías
 
 - **Frontend:** Vanilla JS (ES Modules), CSS nativo, HTML5
-- **AI:** Google Gemini 2.0 Flash (`gemini-2.0-flash`)
+- **AI:** Google Gemini 2.5 Flash (`gemini-2.5-flash`)
 - **Backend:** Vercel Serverless Functions (Node.js 18+)
 - **Tests:** Vitest 1.x
 - **Deploy:** Vercel
