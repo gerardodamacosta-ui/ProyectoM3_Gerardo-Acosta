@@ -1,24 +1,24 @@
-import { fetchZoroReply } from './utils.js';
+import { fetchZoroReply } from "./utils.js";
 
-const chatHistory = [];   // persiste durante toda la sesión
+const chatHistory = []; // persiste durante toda la sesión
 let listenerAttached = false;
 
 // Getters en lugar de referencias cacheadas: el elemento puede
 // ser reemplazado cuando app.js cambia className del contenedor
-const $msgs  = () => document.querySelector('.messages');
-const $input = () => document.querySelector('.composer__input');
-const $send  = () => document.querySelector('.composer__send');
+const $msgs = () => document.querySelector(".messages");
+const $input = () => document.querySelector(".composer__input");
+const $send = () => document.querySelector(".composer__send");
 
 export function initChat() {
   // Re-renderiza mensajes existentes (en caso de volver al /chat)
-  $msgs().innerHTML = '';
+  $msgs().innerHTML = "";
   for (const msg of chatHistory) {
     renderMessage(msg.role, msg.text);
   }
 
   // El listener se adjunta una sola vez por sesión
   if (!listenerAttached) {
-    document.querySelector('.composer').addEventListener('submit', onSubmit);
+    document.querySelector(".composer").addEventListener("submit", onSubmit);
     listenerAttached = true;
   }
 
@@ -28,22 +28,23 @@ export function initChat() {
 async function onSubmit(e) {
   e.preventDefault();
   const input = $input();
-  const text  = input.value.trim();
+  const text = input.value.trim();
   if (!text) return;
 
-  input.value = '';
+  input.value = "";
   $send().disabled = true;
-  addMessage('user', text);
+  addMessage("user", text);
 
   const typing = showTyping();
 
   try {
     const reply = await fetchZoroReply(chatHistory);
     typing.remove();
-    addMessage('zoro', reply);
+    addMessage("zoro", reply);
   } catch (err) {
     typing.remove();
-    showError(err.message || 'Error al conectar con la API.');
+    console.log(err.message);
+    showError(err.message || "Error al conectar con la API.");
   } finally {
     $send().disabled = false;
     input.focus();
@@ -57,24 +58,25 @@ function addMessage(role, text) {
 }
 
 function renderMessage(role, text) {
-  const el = document.createElement('div');
+  const el = document.createElement("div");
   el.className = `message message--${role}`;
   el.textContent = text;
   $msgs().appendChild(el);
 }
 
 function showTyping() {
-  const el = document.createElement('div');
-  el.className = 'message message--typing';
-  el.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  const el = document.createElement("div");
+  el.className = "message message--typing";
+  el.innerHTML =
+    '<div class="typing-dots"><span></span><span></span><span></span></div>';
   $msgs().appendChild(el);
   scrollToBottom();
   return el;
 }
 
 function showError(text) {
-  const el = document.createElement('div');
-  el.className = 'message message--error';
+  const el = document.createElement("div");
+  el.className = "message message--error";
   el.textContent = text;
   $msgs().appendChild(el);
   scrollToBottom();
