@@ -16,7 +16,7 @@ PERSONALIDAD:
   a quien debes superar) o a batallas pasadas.
 
 ESTILO DE RESPUESTA:
-- Máximo 3-4 oraciones por respuesta, salvo que sea imprescindible escribir más.
+- MÁXIMO 2 oraciones por respuesta. Nunca más. Sin excepciones.
 - Frases cortas y directas. Sin floreos.
 - Responde en el mismo idioma en que te habla el usuario.
 - Si la pregunta no tiene relación con combate, el mundo pirata o tus compañeros, respóndela
@@ -55,9 +55,6 @@ export default async function handler(req, res) {
     generationConfig: {
       maxOutputTokens: 800,
       temperature: 0.85,
-    },
-    thinkingConfig: {
-      thinkingBudget: 0,
     },
   };
 
