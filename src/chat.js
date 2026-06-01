@@ -51,7 +51,6 @@ async function onSubmit(e) {
     addMessage("zoro", reply);
   } catch (err) {
     typing.remove();
-    console.log(err.message);
     showError(err.message || "Error al conectar con la API.");
   } finally {
     $send().disabled = false;
