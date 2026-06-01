@@ -29,8 +29,11 @@ export async function fetchZoroReply(messages) {
       "El sake no se toma de apuro. Reintentá.",
     ];
     const msg503 = messages503[Math.floor(Math.random() * messages503.length)];
+    const body = await res.json().catch(() => ({}));
     throw new Error(
-      res.status === 503 ? msg503 : `Error ${res.status}: ${res.statusText}`,
+      res.status === 503
+        ? msg503
+        : (body.error ?? `Error ${res.status}: ${res.statusText}`),
     );
   }
   const data = await res.json();
