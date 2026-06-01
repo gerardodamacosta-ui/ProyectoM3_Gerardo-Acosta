@@ -73,9 +73,12 @@ export default async function handler(req, res) {
 
   if (!geminiRes.ok) {
     const err = await geminiRes.json().catch(() => ({}));
-    return res.status(geminiRes.status).json({
-      error: err.error?.message ?? `Error de Gemini: ${geminiRes.status}`,
-    });
+    const status = geminiRes.status;
+    const message =
+      status === 429
+        ? "Te quedaste sin Sake, digo Tokens."
+        : (err.error?.message ?? `Error de Gemini: ${status}`);
+    return res.status(status).json({ error: message });
   }
 
   const data = await geminiRes.json();
