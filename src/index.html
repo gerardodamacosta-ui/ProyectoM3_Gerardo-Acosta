@@ -1,20 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chat con Zoro</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="app">
-    <header class="header"></header>
-    <main class="messages"></main>
-    <form class="composer">
-      <input class="composer__input" type="text" placeholder="Escribí tu mensaje..." autocomplete="off" />
-      <button class="composer__send" type="submit">Enviar</button>
-    </form>
-  </div>
-  <script type="module" src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Chat con Zoro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header"></header>
+      <main class="messages"></main>
+      <form class="composer">
+        <button class="composer__clear" type="button" title="Limpiar chat">
+          ↺ Limpiar
+        </button>
+        <input
+          class="composer__input"
+          type="text"
+          placeholder="Escribí tu mensaje..."
+          autocomplete="off"
+        />
+        <button class="composer__send" type="submit">Enviar</button>
+      </form>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
