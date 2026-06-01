@@ -8,6 +8,7 @@ let listenerAttached = false;
 const $msgs = () => document.querySelector(".messages");
 const $input = () => document.querySelector(".composer__input");
 const $send = () => document.querySelector(".composer__send");
+const $clear = () => document.querySelector(".composer__clear");
 
 export function initChat() {
   // Re-renderiza mensajes existentes (en caso de volver al /chat)
@@ -16,13 +17,20 @@ export function initChat() {
     renderMessage(msg.role, msg.text);
   }
 
-  // El listener se adjunta una sola vez por sesión
+  // Los listeners se adjuntan una sola vez por sesión
   if (!listenerAttached) {
     document.querySelector(".composer").addEventListener("submit", onSubmit);
+    $clear().addEventListener("click", onClear);
     listenerAttached = true;
   }
 
   scrollToBottom();
+}
+
+function onClear() {
+  chatHistory.length = 0;
+  $msgs().innerHTML = "";
+  $input().focus();
 }
 
 async function onSubmit(e) {
