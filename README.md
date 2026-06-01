@@ -178,14 +178,15 @@ Este proyecto fue desarrollado con asistencia de **Claude Code (Anthropic)** com
 
 ### Qué se generó con AI
 
-| Componente            | Herramienta | Descripción                                                              |
-| --------------------- | ----------- | ------------------------------------------------------------------------ |
-| CSS mobile-first      | Claude Code | Layout con `100dvh`, breakpoints, burbujas de mensajes, typing indicator |
-| Routing SPA           | Claude Code | History API, delegación de eventos, render por ruta                      |
-| `chat.js`             | Claude Code | Estado del historial, typing indicator, manejo de errores                |
-| `api/functions.js`    | Claude Code | Proxy a Gemini, validaciones, mapeo de roles                             |
-| System prompt de Zoro | Claude Code | Definición de personalidad, reglas de respuesta                          |
-| Tests con Vitest      | Claude Code | Mocks de fetch, tests de funciones puras                                 |
+| Componente                      | Herramienta   | Descripción                                                              |
+| ------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| CSS mobile-first                | Claude Code   | Layout con `100dvh`, breakpoints, burbujas de mensajes, typing indicator |
+| Routing SPA                     | Claude Code   | History API, delegación de eventos, render por ruta                      |
+| `chat.js`                       | Claude Code   | Estado del historial, typing indicator, manejo de errores                |
+| `api/functions.js`              | Claude Code   | Proxy a Gemini, validaciones, mapeo de roles                             |
+| System prompt de Zoro           | Claude Code   | Definición de personalidad, reglas de respuesta                          |
+| Tests con Vitest                | Claude Code   | Mocks de fetch, tests de funciones puras                                 |
+| Manejo de errores personalizado | Claude (chat) | Mensajes custom para errores 429 y 503 al estilo del personaje           |
 
 ### Prompts clave utilizados
 
