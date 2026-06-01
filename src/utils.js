@@ -30,11 +30,7 @@ export async function fetchZoroReply(messages) {
     ];
     const msg503 = messages503[Math.floor(Math.random() * messages503.length)];
     throw new Error(
-      res.status === 503
-        ? msg503
-        : res.status === 429
-          ? "Te quedaste sin Sake, digo Tokens."
-          : `Error ${res.status}: ${res.statusText}`,
+      res.status === 503 ? msg503 : `Error ${res.status}: ${res.statusText}`,
     );
   }
   const data = await res.json();
