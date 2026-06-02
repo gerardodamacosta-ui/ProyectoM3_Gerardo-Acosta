@@ -164,7 +164,7 @@ vercel --prod
 
 ![Vista /home — Bienvenida con descripción de Zoro y botón para iniciar el chat](assets/ZoroChat1.png)
 
-![Vista /about — Información sobre el proyecto y el personaje](assets/ZoroChat2.png)
+![Vista /about rediseñada — Título "Acerca del Proyecto", sección DESCRIPCIÓN con info del proyecto, sección SOBRE ZORO con info del personaje y footer centrado con el nombre del desarrollador](assets/ZoroChat2.png)
 
 ![Vista /chat — Conversación con mensajes del usuario y respuestas de Zoro](assets/ZoroChat3.png)
 
@@ -206,6 +206,7 @@ Los prompts de referencia utilizados durante el desarrollo fueron los siguientes
 - Decisión de usar `100dvh` en lugar de `100vh` para el comportamiento correcto con teclado virtual en mobile.
 - Configuración de `vercel.json` con rewrite para que la History API funcione en producción.
 - Deploy serverless en Vercel en lugar de un backend tradicional, aprovechando la integración nativa con funciones en `api/`.
+- Rediseño de la vista `/about`: título principal, secciones con labels en mayúscula ("DESCRIPCIÓN" y "SOBRE ZORO"), y footer con el nombre del desarrollador centrado y separado por un borde, que queda pegado al fondo usando `margin-top: auto` sin afectar otras vistas.
 
 ---
 
