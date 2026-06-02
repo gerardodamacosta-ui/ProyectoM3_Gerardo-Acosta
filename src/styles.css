@@ -308,6 +308,44 @@ body {
   gap: 1rem;
 }
 
+.view--404 {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.error404__code {
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #e6edf3;
+}
+
+.error404__text {
+  color: #8b949e;
+  font-size: 0.95rem;
+}
+
+.error404__cta {
+  margin-top: 0.4rem;
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  background: #238636;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  touch-action: manipulation;
+}
+
+.error404__cta:hover {
+  background: #2ea043;
+}
+
 .about__title {
   font-size: 1.2rem;
   font-weight: 700;
@@ -328,6 +366,10 @@ body {
 
   .home__title {
     font-size: 1.7rem;
+  }
+
+  .error404__code {
+    font-size: 5.3rem;
   }
 
   .home__description {
