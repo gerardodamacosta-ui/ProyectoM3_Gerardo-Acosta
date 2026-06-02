@@ -303,60 +303,66 @@ body {
 }
 
 /* === VIEW: ABOUT === */
+/* === VIEW: ABOUT === */
 .view--about {
-  padding: 1.5rem 1rem;
-  gap: 1rem;
+  padding: 0;
+  gap: 0;
+  justify-content: space-between;
 }
 
-.view--404 {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.9rem;
-}
-
-.error404__code {
-  font-size: 4.2rem;
-  font-weight: 800;
-  line-height: 1;
-  color: #e6edf3;
-}
-
-.error404__text {
-  color: #8b949e;
-  font-size: 0.95rem;
-}
-
-.error404__cta {
-  margin-top: 0.4rem;
-  display: inline-block;
-  padding: 0.7rem 2rem;
-  background: #238636;
-  color: #fff;
-  border: none;
-  border-radius: 2rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-  touch-action: manipulation;
-}
-
-.error404__cta:hover {
-  background: #2ea043;
+.about__content {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .about__title {
-  font-size: 1.2rem;
+  font-size: 1.8rem;
   font-weight: 700;
+  color: #e6edf3;
+}
+
+.about__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.about__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #8b949e;
 }
 
 .about__text {
   font-size: 0.9rem;
-  color: #8b949e;
+  color: #c9d1d9;
   line-height: 1.7;
 }
 
+.about__footer {
+  padding: 1.25rem 2rem;
+  border-top: 1px solid #30363d;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.about__footer span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #8b949e;
+}
+
+.about__footer strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e6edf3;
+}
 /* === TABLET (768px+) === */
 @media (min-width: 768px) {
   .message {
