@@ -46,7 +46,7 @@ async function onSubmit(e) {
   const typing = showTyping();
 
   try {
-    const reply = await fetchZoroReply(chatHistory);
+    const reply = await fetchZoroReply(chatHistory.slice(-12));
     typing.remove();
     addMessage("zoro", reply);
   } catch (err) {
