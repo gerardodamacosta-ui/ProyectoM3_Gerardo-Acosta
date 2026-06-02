@@ -1,13 +1,13 @@
-import { initChat } from './chat.js';
+import { initChat } from "./chat.js";
 
-const $messages = document.querySelector('.messages');
-const $composer = document.querySelector('.composer');
-const $header   = document.querySelector('.header');
+const $messages = document.querySelector(".messages");
+const $composer = document.querySelector(".composer");
+const $header = document.querySelector(".header");
 
 const VIEWS = {
-  '/home':  showHome,
-  '/chat':  showChat,
-  '/about': showAbout,
+  "/home": showHome,
+  "/chat": showChat,
+  "/about": showAbout,
 };
 
 // --- Header ---
@@ -16,9 +16,9 @@ function renderHeader(activePath) {
   $header.innerHTML = `
     <span class="header__title">Zoro Chat</span>
     <nav class="header__nav">
-      <a class="header__link${activePath === '/home'  ? ' active' : ''}" href="/home"  data-path="/home">Inicio</a>
-      <a class="header__link${activePath === '/chat'  ? ' active' : ''}" href="/chat"  data-path="/chat">Chat</a>
-      <a class="header__link${activePath === '/about' ? ' active' : ''}" href="/about" data-path="/about">Sobre</a>
+      <a class="header__link${activePath === "/home" ? " active" : ""}" href="/home"  data-path="/home">Inicio</a>
+      <a class="header__link${activePath === "/chat" ? " active" : ""}" href="/chat"  data-path="/chat">Chat</a>
+      <a class="header__link${activePath === "/about" ? " active" : ""}" href="/about" data-path="/about">Sobre</a>
     </nav>
   `;
 }
@@ -27,7 +27,7 @@ function renderHeader(activePath) {
 
 function showHome() {
   $composer.hidden = true;
-  $messages.className = 'messages view--home';
+  $messages.className = "messages view--home";
   $messages.innerHTML = `
     <h1 class="home__title">Roronoa Zoro</h1>
     <p class="home__description">
@@ -40,7 +40,7 @@ function showHome() {
 
 function showAbout() {
   $composer.hidden = true;
-  $messages.className = 'messages view--about';
+  $messages.className = "messages view--about";
   $messages.innerHTML = `
     <h2 class="about__title">Sobre el proyecto</h2>
     <p class="about__text">
@@ -56,23 +56,34 @@ function showAbout() {
   `;
 }
 
+function show404() {
+  $composer.hidden = true;
+  $messages.className = "messages view--404";
+  $messages.innerHTML = `
+    <h1 class="error404__code">404</h1>
+    <p class="error404__text">Esta página no existe.</p>
+    <button class="error404__cta" data-path="/home">Vuelve al inicio Baka!</button>
+  `;
+}
+
 function showChat() {
   $composer.hidden = false;
-  $messages.className = 'messages';
+  $messages.className = "messages";
   initChat();
 }
 
 // --- Router ---
 
 export function navigate(path) {
-  history.pushState({}, '', path);
+  history.pushState({}, "", path);
   render(path);
 }
 
 function render(path) {
   const handler = VIEWS[path];
   if (!handler) {
-    navigate('/home');
+    renderHeader("");
+    show404();
     return;
   }
   renderHeader(path);
@@ -80,15 +91,15 @@ function render(path) {
 }
 
 // Delegación: cubre nav links y el botón CTA de home
-document.addEventListener('click', (e) => {
-  const target = e.target.closest('[data-path]');
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("[data-path]");
   if (!target) return;
   e.preventDefault();
   navigate(target.dataset.path);
 });
 
 // Botones back/forward del navegador
-window.addEventListener('popstate', () => render(location.pathname));
+window.addEventListener("popstate", () => render(location.pathname));
 
 // Render inicial (módulo ES es deferred, el DOM ya está listo)
-render(location.pathname === '/' ? '/home' : location.pathname);
+render(location.pathname === "/" ? "/home" : location.pathname);
