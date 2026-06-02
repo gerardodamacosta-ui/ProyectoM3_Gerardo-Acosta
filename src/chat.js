@@ -1,5 +1,13 @@
 import { fetchZoroReply } from "./utils.js";
 
+function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
 const chatHistory = []; // persiste durante toda la sesión
 let listenerAttached = false;
 
@@ -19,7 +27,9 @@ export function initChat() {
 
   // Los listeners se adjuntan una sola vez por sesión
   if (!listenerAttached) {
-    document.querySelector(".composer").addEventListener("submit", onSubmit);
+    document
+      .querySelector(".composer")
+      .addEventListener("submit", debounce(onSubmit, 300));
     $clear().addEventListener("click", onClear);
     listenerAttached = true;
   }
