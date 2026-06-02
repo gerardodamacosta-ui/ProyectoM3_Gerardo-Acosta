@@ -18,7 +18,7 @@ function renderHeader(activePath) {
     <nav class="header__nav">
       <a class="header__link${activePath === "/home" ? " active" : ""}" href="/home"  data-path="/home">Inicio</a>
       <a class="header__link${activePath === "/chat" ? " active" : ""}" href="/chat"  data-path="/chat">Chat</a>
-      <a class="header__link${activePath === "/about" ? " active" : ""}" href="/about" data-path="/about">Sobre</a>
+      <a class="header__link${activePath === "/about" ? " active" : ""}" href="/about" data-path="/about">Acerca de</a>
     </nav>
   `;
 }
@@ -42,20 +42,32 @@ function showAbout() {
   $composer.hidden = true;
   $messages.className = "messages view--about";
   $messages.innerHTML = `
-    <h2 class="about__title">Sobre el proyecto</h2>
-    <p class="about__text">
-      SPA en Vanilla JS que permite conversar con Roronoa Zoro de One Piece,
-      impulsada por Google Gemini AI a través de Vercel Serverless Functions.
-    </p>
-    <h2 class="about__title">Sobre Zoro</h2>
-    <p class="about__text">
-      Roronoa Zoro es el espadachín de la tripulación Sombrero de Paja en One Piece.
-      Su meta es convertirse en el mejor espadachín del mundo, promesa a su amiga
-      de infancia Kuina. Serio, directo, leal y con un sentido de orientación nulo.
-    </p>
+    <div class="about__content">
+      <h1 class="about__title">Acerca del Proyecto</h1>
+
+      <section class="about__section">
+        <h2 class="about__label">DESCRIPCIÓN</h2>
+        <p class="about__text">
+          Somos ComicSansCon, una agencia digital especializada en experiencias interactivas para fans de videojuegos, películas y series. Desarrollamos esta Single Page Application (SPA) responsive como una prueba de concepto (POC) para que los usuarios puedan chatear de forma natural con personajes ficticios mediante Inteligencia Artificial.
+        </p>
+      </section>
+
+      <section class="about__section">
+        <h2 class="about__label">SOBRE ZORO</h2>
+        <p class="about__text">
+          Roronoa Zoro es el espadachín de la tripulación Sombrero de Paja en One Piece.
+          Su meta es convertirse en el mejor espadachín del mundo, promesa a su amiga
+          de infancia Kuina. Serio, directo, leal y con un sentido de orientación nulo.
+        </p>
+      </section>
+    </div>
+
+    <footer class="about__footer">
+      <span>Desarrollador</span>
+      <strong>Gerardo Acosta</strong>
+    </footer>
   `;
 }
-
 function show404() {
   $composer.hidden = true;
   $messages.className = "messages view--404";
