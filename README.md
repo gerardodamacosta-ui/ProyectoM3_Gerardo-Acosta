@@ -2,9 +2,7 @@
 
 SPA de chat responsive que permite conversar con **Roronoa Zoro** de One Piece, impulsada por Google Gemini AI a través de una Vercel Serverless Function como proxy seguro.
 
-🔗 **Demo en vivo:** https://pi-m3-gerardo-acosta.vercel.app/
-
----
+## 🔗 **Demo en vivo:** <a href="https://pi-m3-gerardo-acosta.vercel.app/" target="_blank">https://pi-m3-gerardo-acosta.vercel.app/</a>
 
 ## El personaje: Roronoa Zoro
 
@@ -34,7 +32,7 @@ Roronoa Zoro es el espadachín de la tripulación Sombrero de Paja en el manga/a
 
 - **Node.js 18+** (necesario para `fetch` global nativo)
 - **Vercel CLI** para desarrollo local con serverless functions
-- **API key de Google Gemini** — obtenela gratis en [Google AI Studio](https://aistudio.google.com/app/apikey)
+- **API key de Google Gemini** — obtenela gratis en <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
 
 ---
 
@@ -149,12 +147,11 @@ vercel --prod
 
 ### Opción B — desde el dashboard de Vercel
 
-1. Importar el repositorio desde [vercel.com/new](https://vercel.com/new)
-2. Vercel detecta automáticamente la configuración de `vercel.json`
-3. Antes de hacer deploy, agregar la variable de entorno:
+1. Importar el repositorio desde <a href="https://vercel.com/new" target="_blank">vercel.com/new</a>2. Vercel detecta automáticamente la configuración de `vercel.json`
+2. Antes de hacer deploy, agregar la variable de entorno:
    - **Key:** `GEMINI_API_KEY`
    - **Value:** tu API key de Gemini
-4. Hacer click en **Deploy**
+3. Hacer click en **Deploy**
 
 > La API key se configura **únicamente** en Vercel — nunca en el código del cliente.
 
