@@ -1,5 +1,13 @@
 import { fetchZoroReply } from "./utils.js";
 
+const chatHistory = [];
+let listenerAttached = false;
+
+const $msgs = () => document.querySelector(".messages");
+const $input = () => document.querySelector(".composer__input");
+const $send = () => document.querySelector(".composer__send");
+const $clear = () => document.querySelector(".composer__clear");
+
 function debounce(fn, delay) {
   let timer;
   return function (...args) {
@@ -8,28 +16,34 @@ function debounce(fn, delay) {
   };
 }
 
-const chatHistory = []; // persiste durante toda la sesión
-let listenerAttached = false;
-
-// Getters en lugar de referencias cacheadas: el elemento puede
-// ser reemplazado cuando app.js cambia className del contenedor
-const $msgs = () => document.querySelector(".messages");
-const $input = () => document.querySelector(".composer__input");
-const $send = () => document.querySelector(".composer__send");
-const $clear = () => document.querySelector(".composer__clear");
+const debouncedFetch = debounce(async (history) => {
+  const typing = showTyping();
+  try {
+    const reply = await fetchZoroReply(history);
+    typing.remove();
+    addMessage("zoro", reply);
+  } catch (err) {
+    typing.remove();
+    if (err.status === 429) {
+      showError(err.message);
+      showRetryCountdown(30);
+    } else {
+      showError(err.message || "Error al conectar con la API.");
+    }
+  } finally {
+    $send().disabled = false;
+    $input().focus();
+  }
+}, 300);
 
 export function initChat() {
-  // Re-renderiza mensajes existentes (en caso de volver al /chat)
   $msgs().innerHTML = "";
   for (const msg of chatHistory) {
     renderMessage(msg.role, msg.text);
   }
 
-  // Los listeners se adjuntan una sola vez por sesión
   if (!listenerAttached) {
-    document
-      .querySelector(".composer")
-      .addEventListener("submit", debounce(onSubmit, 300));
+    document.querySelector(".composer").addEventListener("submit", onSubmit);
     $clear().addEventListener("click", onClear);
     listenerAttached = true;
   }
@@ -53,19 +67,7 @@ async function onSubmit(e) {
   $send().disabled = true;
   addMessage("user", text);
 
-  const typing = showTyping();
-
-  try {
-    const reply = await fetchZoroReply(chatHistory.slice(-12));
-    typing.remove();
-    addMessage("zoro", reply);
-  } catch (err) {
-    typing.remove();
-    showError(err.message || "Error al conectar con la API.");
-  } finally {
-    $send().disabled = false;
-    input.focus();
-  }
+  debouncedFetch(chatHistory.slice(-12));
 }
 
 function addMessage(role, text) {
@@ -97,6 +99,22 @@ function showError(text) {
   el.textContent = text;
   $msgs().appendChild(el);
   scrollToBottom();
+}
+
+function showRetryCountdown(seconds) {
+  const el = document.createElement("div");
+  el.className = "message message--error";
+  $msgs().appendChild(el);
+  scrollToBottom();
+
+  let remaining = seconds;
+  const interval = setInterval(() => {
+    el.textContent = `Reintentalo en ${remaining}s...`;
+    if (--remaining < 0) {
+      clearInterval(interval);
+      el.remove();
+    }
+  }, 1000);
 }
 
 function scrollToBottom() {
