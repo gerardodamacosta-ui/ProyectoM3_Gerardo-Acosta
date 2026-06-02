@@ -106,12 +106,13 @@ Los tests están en `tests/`:
 
 ## Estructura del proyecto
 
-_Árbol resumido de archivos principales:_
+_Árbol de archivos principales:_
 
 ```
 ProyectoM3_Gerardo-Acosta/
 ├── api/
 │   └── functions.js      ← Vercel Serverless Function (proxy a Gemini)
+├── assets/               ← Capturas de pantalla del proyecto
 ├── src/
 │   ├── index.html        ← HTML base de la SPA
 │   ├── styles.css        ← CSS mobile-first (3 breakpoints)
@@ -147,11 +148,12 @@ vercel --prod
 
 ### Opción B — desde el dashboard de Vercel
 
-1. Importar el repositorio desde <a href="https://vercel.com/new" target="_blank">vercel.com/new</a>2. Vercel detecta automáticamente la configuración de `vercel.json`
-2. Antes de hacer deploy, agregar la variable de entorno:
+1. Importar el repositorio desde <a href="https://vercel.com/new" target="_blank">vercel.com/new</a>
+2. Vercel detecta automáticamente la configuración de `vercel.json`
+3. Antes de hacer deploy, agregar la variable de entorno:
    - **Key:** `GEMINI_API_KEY`
    - **Value:** tu API key de Gemini
-3. Hacer click en **Deploy**
+4. Hacer click en **Deploy**
 
 > La API key se configura **únicamente** en Vercel — nunca en el código del cliente.
 
