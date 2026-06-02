@@ -190,20 +190,24 @@ Este proyecto fue desarrollado con asistencia de **Claude Code (Anthropic)** com
 
 ### Prompts clave utilizados
 
-Los prompts de referencia utilizados durante el desarrollo fueron los siguientes:
+El desarrollo fue iterativo — los prompts no fueron únicos sino conversaciones de debugging y ajuste. Cada respuesta fue evaluada, adaptada y aplicada con criterio propio antes de incorporarla al proyecto.
 
-- **Validación de fetch:** contexto sobre estados loading/success/error en la SPA; objetivo de que el loading se apague siempre aunque haya error.
-- **CSS mobile-first:** objetivo específico de 320px con teclado virtual abierto: sin scroll lateral, `.composer` siempre visible, solo `.messages` scrollea.
+- **CSS mobile-first:** el prompt planteó el problema concreto de layout en 320px con teclado virtual abierto. La solución con `100dvh` y `overscroll-behavior` fue evaluada y ajustada antes de aplicarla.
+- **Routing con History API:** se consultó la estructura de delegación de eventos y renderizado por ruta. El resultado fue separar `render()` de `navigate()` y manejar `popstate` de forma explícita.
+- **Lógica asíncrona y estados:** se consultó el manejo del ciclo loading/success/error en el fetch, asegurando que el indicador de carga se apague siempre, incluso cuando la API devuelve un error.
+- **Integración con Gemini:** se consultó el formato del payload con roles y system prompt. El modelo elegido (Gemini 2.5 Flash), el diseño de la personalidad y el límite de 2 oraciones surgieron del análisis del personaje.
+- **Serverless Function como proxy:** el prompt resolvió el bug del `vercel.json` que redirigía `/api` al frontend, entendiendo que el rewrite capturaba todas las rutas sin distinción.
+- **UX del chat:** se consultó la implementación del typing indicator y el debounce. Los mensajes de error para 429 y 503 fueron redactados al estilo del personaje para mantener coherencia con la experiencia.
 
 ### Revisión y decisiones propias
 
 - Elección del personaje (Roronoa Zoro) y diseño del system prompt con sus rasgos de personalidad, limitando las respuestas a 2 oraciones para mantener el estilo conciso del personaje.
 - Arquitectura de módulos: separación entre `app.js` (routing), `chat.js` (UI del chat) y `utils.js` (funciones testables).
-- Decisión de usar Gemini 2.5 Flash como modelo de IA por ser gratuito, rápido y suficiente para un chatbot de personaje.
+- Gemini 2.5 Flash como modelo de IA por ser gratuito, rápido y suficiente para un chatbot de personaje.
 - Manejo de errores personalizado: el 429 se captura en `functions.js` para devolver un mensaje propio en lugar del texto genérico del status HTTP ("Te quedaste sin Sake, digo tokens."), y el 503 muestra mensajes aleatorios al estilo de Zoro desde el frontend.
 - Historial de conversación por sesión: `chatHistory` persiste mientras el usuario no limpia el chat, dando contexto continuo a Zoro en cada mensaje.
 - Botón de limpiar chat que resetea tanto la UI como el `chatHistory`, permitiendo empezar una conversación nueva sin recargar la página.
-- Decisión de usar `100dvh` en lugar de `100vh` para el comportamiento correcto con teclado virtual en mobile.
+- Uso de `100dvh` en lugar de `100vh` para el comportamiento correcto con teclado virtual en mobile.
 - Configuración de `vercel.json` con rewrite para que la History API funcione en producción.
 - Deploy serverless en Vercel en lugar de un backend tradicional, aprovechando la integración nativa con funciones en `api/`.
 - Rediseño de la vista `/about`: título principal, secciones con labels en mayúscula ("DESCRIPCIÓN" y "SOBRE ZORO"), y footer con el nombre del desarrollador centrado y separado por un borde, que queda pegado al fondo usando `margin-top: auto` sin afectar otras vistas.
