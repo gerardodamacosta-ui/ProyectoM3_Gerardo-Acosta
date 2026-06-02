@@ -156,14 +156,14 @@ body {
 
 .message--user {
   align-self: flex-end;
-  background: #1f6feb;
+  background: #1ea4278a;
   color: #fff;
   border-bottom-right-radius: 0.25rem;
 }
 
 .message--zoro {
   align-self: flex-start;
-  background: #21262d;
+  background: #1ea42740;
   color: #e6edf3;
   border: 1px solid #30363d;
   border-bottom-left-radius: 0.25rem;
