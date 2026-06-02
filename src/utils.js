@@ -30,11 +30,13 @@ export async function fetchZoroReply(messages) {
     ];
     const msg503 = messages503[Math.floor(Math.random() * messages503.length)];
     const body = await res.json().catch(() => ({}));
-    throw new Error(
+    const apiError = new Error(
       res.status === 503
         ? msg503
         : (body.error ?? `Error ${res.status}: ${res.statusText}`),
     );
+    apiError.status = res.status;
+    throw apiError;
   }
   const data = await res.json();
   return data.reply;
