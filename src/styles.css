@@ -156,9 +156,10 @@ body {
 
 .message--user {
   align-self: flex-end;
-  background: #1ea4278a;
+  background: #48f01ad1;
   color: #fff;
   border-bottom-right-radius: 0.25rem;
+  font-weight: 600;
 }
 
 .message--zoro {
@@ -366,6 +367,44 @@ body {
   font-weight: 700;
   color: #e6edf3;
 }
+
+/* === VIEW: 404 === */
+.view--404 {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.error404__code {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #e6edf3;
+}
+
+.error404__text {
+  font-size: 1rem;
+  color: #8b949e;
+}
+
+.error404__cta {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  background: #238636;
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  touch-action: manipulation;
+}
+
+.error404__cta:hover {
+  background: #2ea043;
+}
+
 /* === TABLET (768px+) === */
 @media (min-width: 768px) {
   .message {
