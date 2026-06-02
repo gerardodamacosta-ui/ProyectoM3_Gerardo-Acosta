@@ -303,13 +303,13 @@ body {
 }
 
 /* === VIEW: ABOUT === */
-/* === VIEW: ABOUT === */
 .view--about {
   padding: 0;
   gap: 0;
   justify-content: space-between;
 }
 
+/* Contenedor principal del contenido de /about */
 .about__content {
   padding: 2.5rem 2rem;
   display: flex;
@@ -323,12 +323,14 @@ body {
   color: #e6edf3;
 }
 
+/* Bloque reutilizable para cada sección informativa */
 .about__section {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
 
+/* Etiqueta en mayúsculas tipo sección (DESCRIPCIÓN / SOBRE ZORO) */
 .about__label {
   font-size: 0.75rem;
   font-weight: 600;
@@ -342,6 +344,7 @@ body {
   line-height: 1.7;
 }
 
+/* Pie de vista /about con datos del desarrollador */
 .about__footer {
   padding: 1.25rem 2rem;
   border-top: 1px solid #30363d;
